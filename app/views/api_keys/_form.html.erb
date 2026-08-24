@@ -1,15 +1,6 @@
 <%# locals: () -%>
 
 <%= form_with(model: @api_key, class: 'form') do |f| %>
-  <div>
-    <%= f.label :name %>
-    <%= f.text_field :name, required: true %>
-  </div>
-  <fieldset>
-    <legend>Scopes</legend>
-    <%= f.collection_check_boxes :scopes, ApiKey::SCOPES, :itself, :itself %>
-  </fieldset>
-  <div>
-    <%= f.submit yield(:button_text) %>
-  </div>
+  <%= f.field :name, required: true %>
+  <%= f.submit yield(:button_text) %>
 <% end %>
