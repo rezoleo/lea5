@@ -1,0 +1,41 @@
+[Unit]
+Description=lea5
+Documentation=https://github.com/rezoleo/lea5
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+WatchdogSec=10
+User=lea5
+Group=lea5
+WorkingDirectory=/opt/lea5
+ExecStart=/opt/lea5/bin/rails server
+Restart=always
+Environment=PATH=/home/lea5/.rbenv/shims:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+Environment=RAILS_ENV=production
+EnvironmentFile=/etc/lea5/env
+
+NoNewPrivileges=true
+PrivateDevices=true
+PrivateMounts=true
+PrivateTmp=true
+PrivateUsers=true
+ProtectHome=tmpfs
+BindReadOnlyPaths=/home/lea5/.rbenv
+ProtectSystem=strict
+ReadWritePaths=/opt/lea5/log /opt/lea5/tmp /opt/lea5/storage
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectProc=invisible
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target
