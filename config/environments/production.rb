@@ -18,7 +18,7 @@ Rails.application.configure do
   config.consider_all_requests_local = false
   config.action_controller.perform_caching = true
 
-  # Secrets, see docs/secrets.md. Rails reads SECRET_KEY_BASE itself.
+  # Rails reads SECRET_KEY_BASE itself.
   config.x.sso_id = ENV.fetch('SSO_ID')
   config.x.sso_lea5_pat = ENV.fetch('SSO_LEA5_PAT')
   config.active_record.encryption.primary_key = ENV.fetch('ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY')
