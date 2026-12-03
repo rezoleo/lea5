@@ -5,16 +5,21 @@ After=network-online.target
 Wants=network-online.target
 
 [Service]
-Type=notify
-WatchdogSec=10
+# Default install paths, override them in /etc/systemd/system/lea5.service.d/*.conf
 User=lea5
 Group=lea5
 WorkingDirectory=/opt/lea5
 ExecStart=/opt/lea5/bin/rails server
-Restart=always
-Environment=PATH=/home/lea5/.rbenv/shims:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
-Environment=RAILS_ENV=production
+Environment=PATH=/home/lea5/.rbenv/shims:/usr/local/bin:/usr/bin:/bin
 EnvironmentFile=/etc/lea5/env
+BindReadOnlyPaths=/home/lea5/.rbenv
+ReadWritePaths=/opt/lea5/log /opt/lea5/tmp /opt/lea5/storage
+
+Type=notify
+WatchdogSec=10
+Restart=always
+Environment=RAILS_ENV=production
+UMask=0027
 
 NoNewPrivileges=true
 PrivateDevices=true
@@ -22,9 +27,7 @@ PrivateMounts=true
 PrivateTmp=true
 PrivateUsers=true
 ProtectHome=tmpfs
-BindReadOnlyPaths=/home/lea5/.rbenv
 ProtectSystem=strict
-ReadWritePaths=/opt/lea5/log /opt/lea5/tmp /opt/lea5/storage
 ProtectControlGroups=true
 ProtectClock=true
 ProtectHostname=true
