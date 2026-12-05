@@ -12,7 +12,6 @@ class SyncAccountsTest < ActiveSupport::TestCase
     super
     Rake.application.rake_require 'tasks/sync_accounts'
     Rake::Task.define_task(:environment)
-    Rails.application.credentials.sso_lea5_pat = 'abc'
   end
 
   test 'sync_accounts rake task' do

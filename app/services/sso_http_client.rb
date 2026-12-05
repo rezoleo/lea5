@@ -19,7 +19,7 @@ class SsoHttpClient
   private
 
   def access_token
-    @access_token ||= Rails.application.credentials.sso_lea5_pat!
+    @access_token ||= Rails.configuration.x.sso_lea5_pat
   end
 
   def sso_uri(path)
