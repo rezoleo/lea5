@@ -1,0 +1,44 @@
+[Unit]
+Description=lea5
+Documentation=https://github.com/rezoleo/lea5
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# Default install paths, override them in /etc/systemd/system/lea5.service.d/*.conf
+User=lea5
+Group=lea5
+WorkingDirectory=/opt/lea5
+ExecStart=/opt/lea5/bin/rails server
+Environment=PATH=/home/lea5/.rbenv/shims:/usr/local/bin:/usr/bin:/bin
+EnvironmentFile=/etc/lea5/env
+BindReadOnlyPaths=/home/lea5/.rbenv
+ReadWritePaths=/opt/lea5/log /opt/lea5/tmp /opt/lea5/storage
+
+Type=notify
+WatchdogSec=10
+Restart=always
+Environment=RAILS_ENV=production
+UMask=0027
+
+NoNewPrivileges=true
+PrivateDevices=true
+PrivateMounts=true
+PrivateTmp=true
+PrivateUsers=true
+ProtectHome=tmpfs
+ProtectSystem=strict
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectProc=invisible
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target
