@@ -13,6 +13,8 @@
 require_relative 'seeds/ips'
 require_relative 'seeds/rooms'
 
+return unless Rails.env.development? # Development seeds below this line.
+
 paul = User.find_or_initialize_by(email: 'paul.marcel@gmail.com')
 paul.update!(firstname: 'Paul', lastname: 'Marcel', username: 'paulmarcel')
 Room.find_by(number: 'A109A')&.update!(user: paul)
