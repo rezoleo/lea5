@@ -49,7 +49,7 @@ class UsersControllerUserRight < ActionDispatch::IntegrationTest
 
   test 'non-admin user should not create a new user' do
     assert_raises CanCan::AccessDenied do
-      post users_path, params: { user: { firstname: '' } }
+      post users_path
     end
   end
 
