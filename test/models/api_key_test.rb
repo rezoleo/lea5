@@ -23,6 +23,12 @@ class ApiKeyTest < ActiveSupport::TestCase
     assert_not_predicate @api_key, :valid?
   end
 
+  test "scopes can't contain unknown values" do
+    @api_key.scopes = ['users:destroy']
+    assert_not_predicate @api_key, :valid?
+    assert @api_key.errors.of_kind?(:scopes, :inclusion)
+  end
+
   test 'generate api key digest before create' do
     api_key = ApiKey.new(name: 'api_key')
     assert_nil api_key.api_key_digest
