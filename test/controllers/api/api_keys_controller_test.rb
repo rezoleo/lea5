@@ -5,11 +5,12 @@ require 'test_helper'
 module Api
   class ApiApiKeysControllerTest < ActionDispatch::IntegrationTest
     def setup
-      @original_key = 'Lea5_zUN4wsViWcg3UBLCMhCtqgQt'
+      @original_key = 'Lea5_test_full'
     end
 
     test 'api key bearers should be able to read api keys index' do
       get api_api_keys_path, headers: { 'Authorization' => "Bearer #{@original_key}" }
+      assert_not_nil api_keys(:FullAccess).reload.last_used_at
       assert_response :success
       assert_equal ApiKey.count, response.parsed_body.size
     end

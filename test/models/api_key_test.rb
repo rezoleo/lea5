@@ -6,7 +6,7 @@ class ApiKeyTest < ActiveSupport::TestCase
   def setup
     super
     @user = users(:ironman)
-    @api_key = api_keys(:FakeRadius)
+    @api_key = api_keys(:FullAccess)
   end
 
   test 'api key is valid' do

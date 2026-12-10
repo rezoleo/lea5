@@ -7,9 +7,6 @@ class AbilityTest < ActiveSupport::TestCase
     super
     setup_user_fixtures
     setup_admin_fixtures
-
-    @api_key = api_keys(:FakeRadius)
-    @api_key_ability = ApiKeyAbility.new(@api_key)
   end
 
   def setup_user_fixtures
@@ -147,7 +144,24 @@ class AbilityTest < ActiveSupport::TestCase
   end
 
   test 'should be able to read everything with an api key' do
-    assert @api_key_ability.can?(:read, :all)
+    ability = ApiKeyAbility.new(api_keys(:FullAccess))
+    assert ability.can?(:read, User)
+    assert ability.can?(:read_secrets, User)
+    assert ability.can?(:read, Machine)
+  end
+
+  test 'api key without scopes cannot do anything' do
+    ability = ApiKeyAbility.new(api_keys(:NoScopes))
+    assert ability.cannot?(:read, User)
+    assert ability.cannot?(:read, Machine)
+    assert ability.cannot?(:read, ApiKey)
+  end
+
+  test 'api key with only machines:read cannot read users or their secrets' do
+    ability = ApiKeyAbility.new(api_keys(:MachinesReader))
+    assert ability.can?(:read, Machine)
+    assert ability.cannot?(:read, User)
+    assert ability.cannot?(:read_secrets, User)
   end
 
   test 'should not be able to do anything without an api key' do

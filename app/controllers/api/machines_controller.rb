@@ -6,6 +6,7 @@ module Api
     before_action :owner, only: [:create]
 
     def index
+      authorize! :index, Machine
       machines = Machine.accessible_by(current_ability)
                         .includes(:ip, user: [:valid_subscriptions_by_date, :free_accesses_by_date])
                         .order(:id)

@@ -1,5 +1,21 @@
-FakeRadius:
-  id: 1
-  name: "FakeRadius"
-  # original key : Lea5_zUN4wsViWcg3UBLCMhCtqgQt
-  api_key_digest: ca235ecdf8c8f495b6c04d12a8ef0b65e90f09dc6dc321d724d14ce8b3b722a8
+<% digest = ->(key) { OpenSSL::HMAC.hexdigest('SHA256', ApiKey::HMAC_SECRET_KEY, key) } %>
+
+FullAccess:
+  name: "FullAccess"
+  api_key_digest: <%= digest.call('Lea5_test_full') %>
+  scopes: [machines:read, machines:create, users:read, users:read_secrets, api_keys:read]
+
+UsersSecretsReader:
+  name: "UsersSecretsReader"
+  api_key_digest: <%= digest.call('Lea5_test_users_secrets') %>
+  scopes: [users:read, users:read_secrets]
+
+MachinesReader:
+  name: "MachinesReader"
+  api_key_digest: <%= digest.call('Lea5_test_machines') %>
+  scopes: [machines:read]
+
+NoScopes:
+  name: "NoScopes"
+  api_key_digest: <%= digest.call('Lea5_test_none') %>
+  scopes: []

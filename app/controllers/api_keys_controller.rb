@@ -32,6 +32,6 @@ class ApiKeysController < ApplicationController
   private
 
   def api_key_params
-    params.expect(api_key: [:name])
+    params.expect(api_key: [:name, { scopes: [] }])
   end
 end
