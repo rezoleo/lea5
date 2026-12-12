@@ -46,6 +46,8 @@ module Api
                                 headers: headers
       end
       assert_response :forbidden
+      get api_api_keys_path, headers: headers
+      assert_response :forbidden
     end
 
     test 'key without scopes is forbidden everywhere' do
