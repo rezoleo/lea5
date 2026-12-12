@@ -33,15 +33,10 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     assert_template 'users/new'
   end
 
-  test 'should get new_from_sso' do
-    get new_from_sso_users_path
-    assert_template 'users/new_from_sso'
-  end
-
-  test 'should search users in sso from new_from_sso' do
+  test 'should search users in sso from new' do
     stub_search_users_request(query: 'tony')
 
-    get new_from_sso_users_path, params: { query: 'tony' }
+    get new_user_path, params: { query: 'tony' }
 
     assert_response :success
     assert_match 'Tony Stark', @response.body
@@ -52,7 +47,7 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     stub_find_user_by_id_request(oidc_id: oidc_id)
 
     assert_difference 'User.count', 1 do
-      post create_from_sso_users_path, params: { oidc_id: oidc_id, room_number: 'B231', query: 'tony' }
+      post users_path, params: { oidc_id: oidc_id, room_number: 'B231', query: 'tony' }
     end
 
     created_user = User.find_by(oidc_id: oidc_id)
@@ -68,30 +63,30 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
   test 'should re-render sso page if selected sso user does not exist anymore' do
     stub_find_user_by_id_request(oidc_id: '999999999999999999', result: [])
 
-    post create_from_sso_users_path, params: { oidc_id: '999999999999999999', room_number: 'B231', query: 'tony' }
+    post users_path, params: { oidc_id: '999999999999999999', room_number: 'B231', query: 'tony' }
 
     assert_response :unprocessable_entity
-    assert_template 'users/new_from_sso'
+    assert_template 'users/new'
     assert_match 'could not be found', @response.body
   end
 
-  test 'should handle SSO request error in new_from_sso' do
+  test 'should handle SSO request error in new' do
     WebMock.stub_request(:post, SSO_URL).to_raise(SsoHttpClient::RequestError.new)
 
-    get new_from_sso_users_path, params: { query: 'tony' }
+    get new_user_path, params: { query: 'tony' }
 
     assert_response :unprocessable_entity
-    assert_template 'users/new_from_sso'
+    assert_template 'users/new'
     assert_match 'SSO request failed', @response.body
   end
 
-  test 'should handle SSO request error in create_from_sso' do
+  test 'should handle SSO request error in create' do
     WebMock.stub_request(:post, SSO_URL).to_raise(SsoHttpClient::RequestError.new)
 
-    post create_from_sso_users_path, params: { oidc_id: '123', room_number: 'B231', query: 'tony' }
+    post users_path, params: { oidc_id: '123', room_number: 'B231', query: 'tony' }
 
     assert_response :unprocessable_entity
-    assert_template 'users/new_from_sso'
+    assert_template 'users/new'
     assert_match 'SSO request failed', @response.body
   end
 
@@ -102,11 +97,11 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     @user.update!(username: 'ironman-sso')
 
     assert_no_difference 'User.count' do
-      post create_from_sso_users_path, params: { oidc_id: oidc_id, room_number: 'B231', query: 'tony' }
+      post users_path, params: { oidc_id: oidc_id, room_number: 'B231', query: 'tony' }
     end
 
     assert_response :unprocessable_entity
-    assert_template 'users/new_from_sso'
+    assert_template 'users/new'
     assert_match 'Username has already been taken', @response.body
   end
 
@@ -116,7 +111,7 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     room = @admin.room
 
     assert_no_difference 'User.count' do
-      post create_from_sso_users_path, params: { oidc_id: oidc_id, room_number: room.number, query: 'tony' }
+      post users_path, params: { oidc_id: oidc_id, room_number: room.number, query: 'tony' }
     end
 
     assert_response :unprocessable_entity
@@ -130,34 +125,12 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     room = @admin.room
 
     assert_difference 'User.count', 1 do
-      post create_from_sso_users_path,
+      post users_path,
            params: { oidc_id: oidc_id, room_number: room.number, room_override: '1', query: 'tony' }
     end
 
     assert_equal oidc_id, room.reload.user.oidc_id
     assert_nil @admin.reload.room
-  end
-
-  test 'should create a user and redirect if user is valid in html' do
-    assert_difference 'User.count', 1 do
-      post users_url(format: :html), params: {
-        user: {
-          firstname: 'patrick',
-          lastname: 'bar',
-          email: 'patrick@bar.com',
-          username: 'patrick-bar',
-          room_number: 'E124'
-        }
-      }
-    end
-    user = User.find_by(email: 'patrick@bar.com')
-    assert_redirected_to user
-    assert_equal 'E124', user.room.number
-  end
-
-  test 'should re-render new if user is invalid with html' do
-    post users_path, params: { user: { firstname: 'Empty' } }
-    assert_template 'users/new'
   end
 
   test 'should render edit' do
@@ -186,16 +159,6 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     patch user_path @user, params: { user: { room_number: room.number, room_override: '1' } }
     assert_redirected_to @user
     assert_equal @user, room.reload.user
-    assert_nil @admin.reload.room
-  end
-
-  test 'should create a user in an occupied room with confirmation' do
-    room = @admin.room
-    post users_path, params: {
-      user: { firstname: 'a', lastname: 'b', email: 'a@b.com', username: 'a-b',
-              room_number: room.number, room_override: '1' }
-    }
-    assert_equal 'a@b.com', room.reload.user.email
     assert_nil @admin.reload.room
   end
 
