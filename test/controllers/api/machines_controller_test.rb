@@ -5,7 +5,7 @@ require 'test_helper'
 module Api
   class ApiMachinesControllerTest < ActionDispatch::IntegrationTest
     def setup
-      @original_key = 'Lea5_zUN4wsViWcg3UBLCMhCtqgQt'
+      @original_key = 'Lea5_test_full'
       @machine = machines(:jarvis)
       @machine2 = machines(:ultron)
     end

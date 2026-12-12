@@ -1,7 +1,7 @@
 # API Authentication
 
 It is possible to authenticate using an API Key. To do so, an admin must generate an API key for a given entity.
-A GET request must be made to the /api endpoint and the api key must be given in the *Authorization* header.
+A request must be made to the endpoint and the api key must be given in the *Authorization* header.
 
 ## Example using curl
 
@@ -20,6 +20,18 @@ You will get the related json
 - GET /api/machines/_mac_ : Get machine with the given mac address
 - GET /api/api_keys : Get api keys index
 - POST /api/machines data={"username": <username>, "machine": {"mac":<mac>,"name":<name>}}: Create a machine with given mac and name for user with the given username
+
+## Scopes
+
+Each API key only gets what its scopes allow. A request outside them returns `403`.
+
+| Scope               | Allows                                                            |
+|---------------------|-------------------------------------------------------------------|
+| `users:read`        | `GET /api/users` and `GET /api/users/_username_`                  |
+| `users:read_secrets`| Adds `ntlm_password` to `GET /api/users/_username_` |
+| `machines:read`     | `GET /api/machines` and `GET /api/machines/_mac_`                 |
+| `machines:create`   | `POST /api/machines`                                              |
+| `api_keys:read`     | `GET /api/api_keys`                                               |
 
 ## Pagination (on users and machines index endpoints)
 

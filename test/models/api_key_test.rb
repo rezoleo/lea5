@@ -6,7 +6,7 @@ class ApiKeyTest < ActiveSupport::TestCase
   def setup
     super
     @user = users(:ironman)
-    @api_key = api_keys(:FakeRadius)
+    @api_key = api_keys(:FullAccess)
   end
 
   test 'api key is valid' do
@@ -21,6 +21,12 @@ class ApiKeyTest < ActiveSupport::TestCase
   test "names can't be empty" do
     @api_key.name = '      '
     assert_not_predicate @api_key, :valid?
+  end
+
+  test "scopes can't contain unknown values" do
+    @api_key.scopes = ['users:destroy']
+    assert_not_predicate @api_key, :valid?
+    assert @api_key.errors.of_kind?(:scopes, :inclusion)
   end
 
   test 'generate api key digest before create' do

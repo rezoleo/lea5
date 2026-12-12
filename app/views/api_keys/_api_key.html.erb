@@ -2,6 +2,8 @@
 <div class="api_key">
     <span><%= api_key.name %></span>
     <span><%=api_key.created_at %></span>
+m    <span><%= api_key.last_used_at ? "used #{api_key.last_used_at}" : 'never used' %></span>
+    <span><%= api_key.scopes.presence&.join(', ') || 'no scopes' %></span>
     <% if can?(:destroy, api_key) %>
       <%= button_to(api_key,method: :delete, data: { turbo_confirm: "Are you sure ?" }, 'aria-label': 'Delete this api key') do %>
         <%= svg_icon_tag 'icon_delete' %>
