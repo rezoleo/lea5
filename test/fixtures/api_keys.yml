@@ -1,4 +1,4 @@
-<% digest = ->(key) { OpenSSL::HMAC.hexdigest('SHA256', ApiKey::HMAC_SECRET_KEY, key) } %>
+<% digest = ->(key) { Digest::SHA256.hexdigest(key) } %>
 
 FullAccess:
   name: "FullAccess"
