@@ -5,9 +5,7 @@ require 'test_helper'
 class SsoMetadataServiceTest < ActiveSupport::TestCase
   def setup
     super
-
     @user = users(:ironman)
-    Rails.application.credentials.sso_lea5_pat = 'test-pat-token'
   end
 
   test 'sync_room skips user without oidc_id' do
@@ -26,7 +24,7 @@ class SsoMetadataServiceTest < ActiveSupport::TestCase
     room_number = @user.room.number
     stub = WebMock.stub_request(:post, "https://sso.rezoleo.fr/v2/users/#{@user.oidc_id}/metadata")
                   .with(
-                    headers: { 'Authorization' => 'Bearer test-pat-token', 'Content-Type' => 'application/json' },
+                    headers: { 'Authorization' => 'Bearer abc', 'Content-Type' => 'application/json' },
                     body: {
                       metadata: [{ key: 'room', value: Base64.strict_encode64(room_number) }]
                     }.to_json

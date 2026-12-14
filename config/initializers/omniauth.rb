@@ -24,12 +24,14 @@ end
 def oidc_client_options
   if Rails.env.production?
     {
-      identifier: Rails.application.credentials.sso_id,
+      identifier: Rails.configuration.x.sso_id,
+      secret: Rails.configuration.x.sso_secret,
       redirect_uri: "https://lea5.rezoleo.fr#{AUTH_CALLBACK_PATH}"
     }
   elsif Rails.env.development?
     {
-      identifier: Rails.application.credentials.sso_id,
+      identifier: Rails.configuration.x.sso_id,
+      secret: Rails.configuration.x.sso_secret,
       redirect_uri: "http://127.0.0.1:3000#{AUTH_CALLBACK_PATH}"
     }
   end

@@ -11,7 +11,6 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
 
     @admin = users(:ironman)
     sign_in_as @admin, ['rezoleo']
-    Rails.application.credentials.sso_lea5_pat = 'abc'
   end
 
   # TODO: when another template index has been made, try to render it and test assert_template 'index'
