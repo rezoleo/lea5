@@ -20,6 +20,7 @@ Rails.application.configure do
 
   # Rails reads SECRET_KEY_BASE itself.
   config.x.sso_id = ENV.fetch('SSO_ID')
+  config.x.sso_secret = ENV.fetch('SSO_SECRET')
   config.x.sso_lea5_pat = ENV.fetch('SSO_LEA5_PAT')
   config.active_record.encryption.primary_key = ENV.fetch('ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY')
   config.active_record.encryption.key_derivation_salt = ENV.fetch('ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT')

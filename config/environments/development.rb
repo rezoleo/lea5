@@ -94,6 +94,7 @@ Rails.application.configure do # rubocop:disable Metrics/BlockLength
   end
 
   config.x.sso_id = ENV.fetch('SSO_ID', vault['SSO_ID'])
+  config.x.sso_secret = ENV.fetch('SSO_SECRET', vault['SSO_SECRET'])
   config.x.sso_lea5_pat = ENV.fetch('SSO_LEA5_PAT', vault['SSO_LEA5_PAT'])
   config.active_record.encryption.primary_key = 'development'
   config.active_record.encryption.key_derivation_salt = 'development'

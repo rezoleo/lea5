@@ -4,7 +4,7 @@ Secrets live in Vault (`https://vault.rezoleo.fr`) and reach Lea5 as environment
 
 | Variable                                                                               | Purpose                                  |
 |----------------------------------------------------------------------------------------|------------------------------------------|
-| `SSO_ID`                                                                               | Zitadel OIDC client ID                   |
+| `SSO_ID`, `SSO_SECRET`                                                                 | Zitadel OIDC client ID and secret        |
 | `SSO_LEA5_PAT`                                                                         | Zitadel token for user search and sync   |
 | `SECRET_KEY_BASE`                                                                      | Signs cookies. Production only           |
 | `ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY`, `ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT` | Encrypt Wi-Fi passwords. Production only |

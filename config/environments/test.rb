@@ -70,6 +70,7 @@ Rails.application.configure do
   config.active_record.encryption.encrypt_fixtures = true
 
   config.x.sso_id = 'test'
+  config.x.sso_secret = 'test'
   config.x.sso_lea5_pat = 'abc'
   config.active_record.encryption.primary_key = 'test'
   config.active_record.encryption.key_derivation_salt = 'test'
