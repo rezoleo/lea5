@@ -4,7 +4,7 @@ require 'test_helper'
 
 class ApiKeysControllerUserRightTest < ActionDispatch::IntegrationTest
   def setup
-    @api_key = api_keys(:FakeRadius)
+    @api_key = api_keys(:FullAccess)
 
     @user = users(:pepper)
     sign_in_as @user

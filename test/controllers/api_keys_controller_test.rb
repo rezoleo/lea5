@@ -9,12 +9,13 @@ class ApiKeysControllerTest < ActionDispatch::IntegrationTest
     @admin = users(:ironman)
     sign_in_as @admin, ['rezoleo']
 
-    @api_key = api_keys(:FakeRadius)
+    @api_key = api_keys(:FullAccess)
   end
 
   test 'should get index' do
     get api_keys_path
     assert_template 'api_keys/index'
+    assert_select '.api_key', text: /users:read_secrets/
   end
 
   test 'should get new' do

@@ -5,7 +5,7 @@ require 'test_helper'
 module Api
   class ApiUsersControllerTest < ActionDispatch::IntegrationTest
     def setup
-      @original_key = 'Lea5_zUN4wsViWcg3UBLCMhCtqgQt'
+      @original_key = 'Lea5_test_full'
       @user = users(:ironman)
       @user_with_dot = users(:spiderman)
     end

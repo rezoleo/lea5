@@ -34,7 +34,9 @@ module Api
         ApiKey.authenticate_by_token token
       end
 
-      render_unauthorized if @current_api_key.nil?
+      return render_unauthorized if @current_api_key.nil?
+
+      @current_api_key.update_column(:last_used_at, Time.current) # rubocop:disable Rails/SkipsModelValidations
     end
 
     def render_unauthorized
