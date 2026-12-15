@@ -2,5 +2,11 @@
 
 <%= form_with(model: @api_key, class: 'form') do |f| %>
   <%= f.field :name, required: true %>
+  <fieldset class="field">
+    <legend class="label">Scopes</legend>
+    <%= f.collection_check_boxes :scopes, ApiKey::SCOPES, :itself, :itself do |b| %>
+      <%= b.label(class: "flex cursor-pointer items-center gap-2") { b.check_box(class: "checkbox checkbox-sm") + tag.code(b.text) } %>
+    <% end %>
+  </fieldset>
   <%= f.submit yield(:button_text) %>
 <% end %>
