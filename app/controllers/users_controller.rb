@@ -20,17 +20,11 @@ class UsersController < ApplicationController
                   .order(created_at: :desc).load
   end
 
-  def new
-    @user = User.new
-    @rooms = Room.includes(:user).order(:number)
-    authorize! :new, @user
-  end
-
   def profile
     redirect_to current_user
   end
 
-  def new_from_sso
+  def new
     @user = User.new
     @rooms = Room.includes(:user).order(:number)
     authorize! :create, @user
@@ -50,18 +44,6 @@ class UsersController < ApplicationController
   end
 
   def create
-    @user = User.new(user_params)
-    @rooms = Room.includes(:user).order(:number)
-    authorize! :create, @user
-    if @user.save
-      flash[:success] = 'User created!'
-      redirect_to @user
-    else
-      render 'new', status: :unprocessable_entity
-    end
-  end
-
-  def create_from_sso
     @user = User.new
     @rooms = Room.includes(:user).order(:number)
     authorize! :create, @user
@@ -76,7 +58,7 @@ class UsersController < ApplicationController
 
     @sso_users = [sso_user]
     load_existing_users_for(@sso_users)
-    render 'new_from_sso', status: :unprocessable_entity
+    render 'new', status: :unprocessable_entity
   rescue SsoHttpClient::RequestError => e
     render_sso_request_error(e)
   end
@@ -102,10 +84,6 @@ class UsersController < ApplicationController
   end
 
   private
-
-  def user_params
-    params.expect(user: [:firstname, :lastname, :email, :username, :room_number, :room_override])
-  end
 
   def sso_user_params
     params.permit(:query, :oidc_id, :room_number, :room_override)
@@ -139,12 +117,12 @@ class UsersController < ApplicationController
   def render_sso_user_not_found
     @sso_users = []
     @user.errors.add(:base, 'The selected SSO user could not be found.')
-    render 'new_from_sso', status: :unprocessable_entity
+    render 'new', status: :unprocessable_entity
   end
 
   def render_sso_request_error(error)
     @sso_users = []
     @user.errors.add(:base, "SSO request failed: #{error.message}")
-    render 'new_from_sso', status: :unprocessable_entity
+    render 'new', status: :unprocessable_entity
   end
 end
