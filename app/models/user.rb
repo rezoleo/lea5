@@ -14,6 +14,12 @@ class User < ApplicationRecord
   has_many :valid_subscriptions_by_date, lambda {
     where(cancelled_at: nil).order(end_at: :desc)
   }, through: :sales_as_client, dependent: :destroy, class_name: 'Subscription', source: :subscription
+  belongs_to :manager, class_name: 'User', optional: true
+  has_many :managed_accounts, class_name: 'User', foreign_key: 'manager_id', dependent: :nullify,
+                              inverse_of: :manager
+
+  enum :kind, { person: 'person', managed: 'managed' }, default: :person, validate: true
+  attr_readonly :kind
 
   normalizes :email, with: ->(email) { email.strip.downcase }
 
@@ -30,6 +36,7 @@ class User < ApplicationRecord
   validates :username, presence: true, uniqueness: true, allow_blank: false
   validate :room_number_must_exist
   validate :room_override_confirmed
+  validate :kind_consistency
 
   attribute :room_override, :boolean, default: false
 
@@ -143,6 +150,10 @@ class User < ApplicationRecord
     update(oidc_id: nil)
   end
 
+  def wifi_password_visible_to?(user)
+    user == self || user == manager
+  end
+
   def admin?
     return false if groups.nil?
 
@@ -150,6 +161,12 @@ class User < ApplicationRecord
   end
 
   private
+
+  def kind_consistency
+    errors.add(:oidc_id, 'must be empty on a managed account') if managed? && oidc_id
+    errors.add(:manager, 'can only be set on a managed account') if manager && !managed?
+    errors.add(:manager, 'cannot be a managed account') if manager&.managed?
+  end
 
   def room_number_must_exist
     return if @room_number.blank?

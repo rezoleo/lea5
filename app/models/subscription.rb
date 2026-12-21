@@ -6,10 +6,6 @@ class Subscription < ApplicationRecord
   validates :start_at, presence: true
   validates :end_at, comparison: { greater_than: :start_at }
 
-  def user
-    sale.client
-  end
-
   # A subscription can be refunded (cut) only while it is still valid
   # and has not already been cut by a previous refund.
   def refundable?

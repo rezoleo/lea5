@@ -1,0 +1,31 @@
+<%# locals: () -%>
+
+<%= form_with(model: @user, url: @user.new_record? ? managed_accounts_path : managed_account_path(@user.username_in_database),
+              class: 'form') do |f| %>
+  <%= render 'utils/error_messages', object: f.object %>
+  <div>
+    <%= f.label :firstname %>
+    <%= f.text_field :firstname, required: true %>
+  </div>
+  <div>
+    <%= f.label :lastname %>
+    <%= f.text_field :lastname, required: true %>
+  </div>
+  <div>
+    <%= f.label :username, 'Username (Wi-Fi login)' %>
+    <%= f.text_field :username, required: true %>
+  </div>
+  <div>
+    <%= f.label :email, 'Contact email' %>
+    <%= f.email_field :email, required: true %>
+  </div>
+  <%= render 'users/room_field', f: f %>
+  <div>
+    <%= f.label :manager_id, 'Manager' %>
+    <%= f.collection_select :manager_id, User.person.order(:lastname, :firstname), :id,
+                            ->(person) { "#{person.display_name} (#{person.username})" }, include_blank: 'None' %>
+  </div>
+  <div>
+    <%= f.submit %>
+  </div>
+<% end %>

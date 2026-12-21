@@ -23,3 +23,20 @@ spiderman:
   oidc_id: "326906230427557669"
   wifi_password: "1234567"
   username: "peter-parker"
+
+parker_industries:
+  firstname: "Parker"
+  lastname: "Industries"
+  email: "contact@parker-industries.com"
+  wifi_password: "12345678"
+  username: "parker-industries"
+  kind: "managed"
+  manager: spiderman
+
+shield:
+  firstname: "Shield"
+  lastname: "Agency"
+  email: "contact@shield.com"
+  wifi_password: "123456789"
+  username: "shield"
+  kind: "managed"

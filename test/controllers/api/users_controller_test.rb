@@ -79,7 +79,7 @@ module Api
       assert_equal '1', response.headers['current-page']
       assert_equal '2', response.headers['page-limit']
       assert_equal User.count.to_s, response.headers['total-count']
-      assert_equal '2', response.headers['total-pages']
+      assert_equal User.count.fdiv(2).ceil.to_s, response.headers['total-pages']
     end
 
     test 'should paginate users index when only page is given' do
@@ -91,18 +91,19 @@ module Api
 
     test 'should return the remaining users on the last page' do
       get api_users_path, headers: { 'Authorization' => "Bearer #{@original_key}" },
-                          params: { limit: 2, page: 2 }
+                          params: { limit: User.count - 1, page: 2 }
       assert_response :success
-      assert_equal User.count - 2, response.parsed_body.size
+      assert_equal 1, response.parsed_body.size
       assert_equal '2', response.headers['current-page']
     end
 
     test 'should not repeat users across API pages' do
+      limit = User.count.fdiv(2).ceil
       get api_users_path, headers: { 'Authorization' => "Bearer #{@original_key}" },
-                          params: { limit: 2, page: 1 }
+                          params: { limit: limit, page: 1 }
       first_page = response.parsed_body.pluck(:username)
       get api_users_path, headers: { 'Authorization' => "Bearer #{@original_key}" },
-                          params: { limit: 2, page: 2 }
+                          params: { limit: limit, page: 2 }
       second_page = response.parsed_body.pluck(:username)
 
       assert_empty first_page & second_page
