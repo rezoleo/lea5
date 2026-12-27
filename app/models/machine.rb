@@ -6,15 +6,14 @@ class Machine < ApplicationRecord
 
   before_validation :set_ip, on: :create
 
-  validates :name, presence: true, allow_blank: false
+  validates :name, presence: true
   VALID_MAC_REGEX = /\A((\h{2}:){5}\h{2}|(\h{2}-){5}\h{2}|(\h{2}){5}\h{2}|(\h{4}\.){2}\h{4})\z/i
   normalizes :mac, with: lambda { |mac|
     mac.match?(VALID_MAC_REGEX) ? mac.downcase.delete(':.-').scan(/../).join(':') : mac
   }
-  validates :mac, presence: true,
-                  format: { with: VALID_MAC_REGEX },
+  validates :mac, format: { with: VALID_MAC_REGEX },
                   uniqueness: { unless: ->(machine) { machine.errors.include?(:mac) } }
-  validates :ip, presence: true
+  validates :ip, presence: true, unless: ->(machine) { machine.errors.include?(:base) }
 
   scope :with_internet_access, -> { where(user: User.with_internet_access) }
 

@@ -3,14 +3,14 @@
 class Room < ApplicationRecord
   belongs_to :user, optional: true
 
-  validates :number, presence: true, uniqueness: true, length: { maximum: 8 },
+  validates :number, uniqueness: true, length: { maximum: 8 },
                      format: { with: /\A[\p{Lu}0-9]+\z/, message: 'must be uppercase alphanumeric' }
   # A room group can be the room number itself or a shared identifier
   # e.g. "A001" for "A001A" and "A001B", "ASSO" for "CLAP", "CAG" and "ALUMNI"
-  validates :group, presence: true, length: { maximum: 8 },
+  validates :group, length: { maximum: 8 },
                     format: { with: /\A[\p{Lu}0-9]+\z/, message: 'must be uppercase alphanumeric' }
-  validates :building, presence: true, inclusion: { in: ('A'..'F').to_a }
-  validates :floor, presence: true, inclusion: { in: 0..3 }
+  validates :building, inclusion: { in: ('A'..'F').to_a }
+  validates :floor, inclusion: { in: 0..3 }
   validates :user_id, uniqueness: true, allow_nil: true
 
   after_commit :enqueue_room_sync_to_sso, on: [:create, :update], if: :saved_change_to_user_id?

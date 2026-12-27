@@ -26,7 +26,7 @@ class Subscription < ApplicationRecord
     return 0 if as_of <= start_at
 
     # Find the smallest number of months needed to reach or exceed the target date
-    (1..).find { |months| start_at + months.months >= as_of } || 1
+    (1..).find { |months| start_at + months.months >= as_of }
   end
 
   # Amount actually paid for this subscription's offers in its sale.

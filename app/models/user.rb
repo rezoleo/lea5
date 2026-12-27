@@ -6,7 +6,7 @@ class User < ApplicationRecord
   has_many :free_accesses, dependent: :destroy
   has_many :free_accesses_by_date, lambda {
     order(end_at: :desc)
-  }, dependent: :destroy, class_name: 'FreeAccess', inverse_of: :user
+  }, dependent: nil, class_name: 'FreeAccess', inverse_of: :user
   has_many :sales_as_client, class_name: 'Sale', foreign_key: 'client_id', dependent: :destroy, inverse_of: :client
   has_many :sales_as_seller, class_name: 'Sale', foreign_key: 'seller_id', dependent: :nullify, inverse_of: :seller
   has_many :refunds, foreign_key: 'refunder_id', dependent: :destroy, inverse_of: :refunder
@@ -23,11 +23,11 @@ class User < ApplicationRecord
   # It allows us to display it in the UI when users want to connect a new device.
   encrypts :wifi_password
 
-  validates :firstname, presence: true, allow_blank: false
-  validates :lastname, presence: true, allow_blank: false
-  validates :email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }, uniqueness: true
-  validates :wifi_password, presence: true, allow_blank: false
-  validates :username, presence: true, uniqueness: true, allow_blank: false
+  validates :firstname, presence: true
+  validates :lastname, presence: true
+  validates :email, format: { with: URI::MailTo::EMAIL_REGEXP }, uniqueness: true
+  validates :wifi_password, presence: true
+  validates :username, presence: true, uniqueness: true
   validate :room_number_must_exist
   validate :room_override_confirmed
 
