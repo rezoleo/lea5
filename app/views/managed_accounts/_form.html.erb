@@ -13,7 +13,7 @@
   </div>
   <div>
     <%= f.label :username, 'Username (Wi-Fi login)' %>
-    <%= f.text_field :username, required: true %>
+    <%= f.text_field :username, required: true, pattern: '~[a-z0-9\-]+', title: '~ followed by a-z, 0-9 or -' %>
   </div>
   <div>
     <%= f.label :email, 'Contact email' %>

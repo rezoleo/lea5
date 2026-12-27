@@ -34,6 +34,8 @@ class User < ApplicationRecord
   validates :email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }, uniqueness: true
   validates :wifi_password, presence: true, allow_blank: false
   validates :username, presence: true, uniqueness: true, allow_blank: false
+  validates :username, format: { with: /\A~[a-z0-9-]+\z/, message: 'must be ~ followed by a-z, 0-9 or -' },
+                       if: :managed?
   validate :room_number_must_exist
   validate :room_override_confirmed
   validate :kind_consistency

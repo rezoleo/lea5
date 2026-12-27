@@ -10,5 +10,8 @@ An account can stay without manager.
 
 Use a contact email that nobody logs in with: emails are unique, so that person could not log in anymore.
 
+Its username is `~` followed by lowercase letters, digits or dashes (e.g. `~rezoleo`), so it can never take the
+username of an SSO user.
+
 A managed account never has an `oidc_id`, and only managed accounts have a manager.
 The [account sync](./sync_accounts.md) ignores them.

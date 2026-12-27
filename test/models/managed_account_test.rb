@@ -13,6 +13,13 @@ class ManagedAccountTest < ActiveSupport::TestCase
     assert_predicate users(:shield), :valid?
   end
 
+  test 'managed username is ~ followed by a-z, 0-9 or -' do
+    ['parker-industries', '~parker.industries'].each do |username|
+      @club.username = username
+      assert_not_predicate @club, :valid?
+    end
+  end
+
   test 'kind cannot change' do
     assert_raises(ActiveRecord::ReadonlyAttributeError) { @club.kind = :person }
   end

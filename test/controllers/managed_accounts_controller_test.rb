@@ -10,7 +10,7 @@ class ManagedAccountsControllerTest < ActionDispatch::IntegrationTest
   end
 
   def account_params(manager_id)
-    { user: { firstname: 'Avengers', lastname: 'Team', email: 'team@avengers.com', username: 'avengers',
+    { user: { firstname: 'Avengers', lastname: 'Team', email: 'team@avengers.com', username: '~avengers',
               manager_id: manager_id } }
   end
 
@@ -20,7 +20,7 @@ class ManagedAccountsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
 
     post managed_accounts_path, params: account_params(@admin.id)
-    avengers = User.find_by!(username: 'avengers')
+    avengers = User.find_by!(username: '~avengers')
     assert_redirected_to avengers
     assert_predicate avengers, :managed?
     assert_equal @admin, avengers.manager
@@ -43,9 +43,9 @@ class ManagedAccountsControllerTest < ActionDispatch::IntegrationTest
     club = users(:shield)
     sign_in_as @admin, ['rezoleo']
 
-    patch managed_account_path(club), params: { user: { username: 'shield-agency', manager_id: @manager.id } }
-    assert_redirected_to user_path('shield-agency')
-    assert_equal ['shield-agency', @manager], [club.reload.username, club.manager]
+    patch managed_account_path(club), params: { user: { username: '~shield-agency', manager_id: @manager.id } }
+    assert_redirected_to user_path('~shield-agency')
+    assert_equal ['~shield-agency', @manager], [club.reload.username, club.manager]
   end
 
   test 'invalid edit re-renders the form on the saved username' do

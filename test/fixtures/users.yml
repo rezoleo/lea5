@@ -29,7 +29,7 @@ parker_industries:
   lastname: "Industries"
   email: "contact@parker-industries.com"
   wifi_password: "12345678"
-  username: "parker-industries"
+  username: "~parker-industries"
   kind: "managed"
   manager: spiderman
 
@@ -38,5 +38,5 @@ shield:
   lastname: "Agency"
   email: "contact@shield.com"
   wifi_password: "123456789"
-  username: "shield"
+  username: "~shield"
   kind: "managed"
