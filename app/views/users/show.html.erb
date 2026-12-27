@@ -20,7 +20,11 @@
           <h2>Personal Data</h2>
         </div>
         <% if can? :update, @user %>
-          <%= render "components/buttons/button_primary_edit", text: "move", path: edit_user_path(@user), aria_label: "Move this user" %>
+          <% if @user.managed? %>
+            <%= render "components/buttons/button_primary_edit", text: "edit", path: edit_managed_account_path(@user), aria_label: "Edit this account" %>
+          <% else %>
+            <%= render "components/buttons/button_primary_edit", text: "move", path: edit_user_path(@user), aria_label: "Move this user" %>
+          <% end %>
         <% end %>
       </div>
 
@@ -37,8 +41,14 @@
           <span>No Internet</span>
         <% end %>
         <span><%= @user.room&.number %></span>
+        <% if @user.managed? %>
+          <span>Manager: <%= @user.manager ? link_to(@user.manager.display_name, user_path(@user.manager)) : 'none' %></span>
+        <% end %>
+        <% @user.managed_accounts.each do |account| %>
+          <span>Manages <%= link_to account.display_name, user_path(account) %></span>
+        <% end %>
         <span><%= pluralize(@machines.size, "machine") %></span>
-        <% if current_user == @user %>
+        <% if @user.wifi_password_visible_to?(current_user) %>
           <div class="card-content-user-details" data-controller="user" data-user-password-value="<%= @user.wifi_password %>">
             <label>Wifi Password:</label>
             <p data-user-target="wifiPassword" class="password text-security-fallback"> ******************** </p>

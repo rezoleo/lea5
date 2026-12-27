@@ -22,6 +22,7 @@ Rails.application.routes.draw do # rubocop:disable Metrics/BlockLength
     end
     resources :free_accesses, shallow: true, except: [:index, :show]
   end
+  resources :managed_accounts, only: [:new, :create, :edit, :update], param: :username
 
   scope module: :admin do
     get '/admin', as: 'admin', to: 'dashboard#index'

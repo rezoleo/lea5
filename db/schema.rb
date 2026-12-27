@@ -10,9 +10,13 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_31_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_21_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  # Custom types defined in this database.
+  # Note that some types may not work with other database engines. Be careful if changing database.
+  create_enum "user_kind", ["person", "managed"]
 
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
@@ -211,10 +215,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_31_120000) do
     t.string "oidc_id"
     t.string "wifi_password", null: false
     t.string "username", null: false
+    t.enum "kind", default: "person", null: false, enum_type: "user_kind"
+    t.bigint "manager_id"
     t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["manager_id"], name: "index_users_on_manager_id"
     t.index ["oidc_id"], name: "index_users_on_oidc_id", unique: true
     t.index ["username"], name: "index_users_on_username", unique: true
     t.index ["wifi_password"], name: "index_users_on_wifi_password"
+    t.check_constraint "kind = 'managed'::user_kind OR manager_id IS NULL", name: "only_managed_users_have_a_manager"
+    t.check_constraint "kind = 'person'::user_kind OR oidc_id IS NULL", name: "managed_users_have_no_oidc_id"
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
@@ -238,4 +247,5 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_31_120000) do
   add_foreign_key "sales_subscription_offers", "sales"
   add_foreign_key "sales_subscription_offers", "subscription_offers"
   add_foreign_key "subscriptions", "sales"
+  add_foreign_key "users", "users", column: "manager_id", on_delete: :nullify
 end
