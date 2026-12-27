@@ -6,7 +6,7 @@ class Article < ApplicationRecord
   has_many :articles_refunds, dependent: :restrict_with_error
   has_many :refunds, through: :articles_refunds
 
-  monetize :price_cents, numericality: { greater_than: 0 }
+  monetize :price_cents, numericality: { greater_than: 0, less_than: (2**31) / 100 }
 
   validates :name, presence: true, allow_blank: false
 

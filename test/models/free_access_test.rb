@@ -48,4 +48,18 @@ class FreeAccessTest < ActiveSupport::TestCase
       @user.destroy
     end
   end
+
+  test 'reason must be at most 255 characters' do
+    @free_access.reason = 'a' * 255
+    assert_predicate @free_access, :valid?
+
+    @free_access.reason = 'a' * 256
+    assert_not_predicate @free_access, :valid?
+  end
+
+  test 'missing start_at only reports start_at' do
+    @free_access.start_at = nil
+    assert_not_predicate @free_access, :valid?
+    assert_equal [:start_at], @free_access.errors.attribute_names
+  end
 end

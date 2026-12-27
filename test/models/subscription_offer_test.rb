@@ -78,4 +78,13 @@ class SubscriptionOfferTest < ActiveSupport::TestCase
     assert_includes @subscription_offer.errors[:base],
                     'Cannot delete record because dependent sales subscription offers exist'
   end
+
+  test 'price and duration should fit in the database' do
+    @subscription_offer.price_cents = 2**31
+    assert_not_predicate @subscription_offer, :valid?
+
+    @subscription_offer.reload
+    @subscription_offer.duration = 2**31
+    assert_not_predicate @subscription_offer, :valid?
+  end
 end

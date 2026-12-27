@@ -23,6 +23,12 @@ class SubscriptionTest < ActiveSupport::TestCase
     assert_not_predicate @subscription, :valid?
   end
 
+  test 'missing start_at only reports start_at' do
+    @subscription.start_at = nil
+    assert_not_predicate @subscription, :valid?
+    assert_equal [:start_at], @subscription.errors.attribute_names
+  end
+
   test 'end_date is strictly after start_date' do
     @subscription.end_at = @subscription.start_at - 1.month
     assert_not_predicate @subscription, :valid?

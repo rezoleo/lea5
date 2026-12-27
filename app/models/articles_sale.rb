@@ -4,7 +4,7 @@ class ArticlesSale < ApplicationRecord
   belongs_to :sale
   belongs_to :article
 
-  validates :quantity, presence: true, numericality: { only_integer: true, greater_than: 0 }
+  validates :quantity, presence: true, numericality: { only_integer: true, greater_than: 0, less_than: 2**31 }
 
   # We already have a primary key constraint on the column pair, creating a unique index
   # See migration 20240720124420_create_article_sale_details.rb
