@@ -102,7 +102,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_20_120000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["ip"], name: "index_ips_on_ip", unique: true
-    t.index ["machine_id"], name: "index_ips_on_machine_id"
+    t.index ["machine_id"], name: "index_ips_on_machine_id", unique: true
   end
 
   create_table "machines", force: :cascade do |t|
