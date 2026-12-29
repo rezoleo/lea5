@@ -8,7 +8,7 @@ class Article < ApplicationRecord
 
   monetize :price_cents, numericality: { greater_than: 0, less_than: (2**31) / 100 }
 
-  validates :name, presence: true, allow_blank: false
+  validates :name, presence: true
 
   scope :sellable, -> { where(deleted_at: nil) }
 

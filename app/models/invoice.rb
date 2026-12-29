@@ -7,7 +7,7 @@ class Invoice < ApplicationRecord
   has_one :refund, dependent: :restrict_with_exception
   has_one_attached :pdf
 
-  validates :number, presence: true, uniqueness: true
+  validates :number, uniqueness: true
 
   before_validation :assign_number!
   after_create_commit :generate_pdf!

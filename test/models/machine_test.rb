@@ -97,6 +97,7 @@ class MachineTest < ActiveSupport::TestCase
     Ip.destroy_all
     assert_nil Ip.find_by(machine_id: nil)
     assert_not_predicate machine, :valid?
+    assert_equal ['No more IPs available'], machine.errors.full_messages
   end
 
   test "machine shouldn't be assigned a new ip if it already has one" do

@@ -4,7 +4,7 @@ class PaymentMethod < ApplicationRecord
   has_many :sales, dependent: :restrict_with_error
   has_many :refunds, foreign_key: 'refund_method_id', dependent: :restrict_with_error, inverse_of: :refund_method
 
-  validates :name, presence: true, allow_blank: false
+  validates :name, presence: true
   validates :auto_verify, inclusion: { in: [true, false] }
 
   default_scope { where(deleted_at: nil) }

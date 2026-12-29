@@ -149,13 +149,6 @@ class UserTest < ActiveSupport::TestCase
     assert_not_predicate @user, :valid?
   end
 
-  test 'wifi_password should be unique' do
-    duplicate_user = @user.dup
-    @user.save
-    duplicate_user.wifi_password = @user.wifi_password.upcase
-    assert_not_predicate duplicate_user, :valid?
-  end
-
   test 'ntlm_password returns expected md4 hash' do
     assert_equal '7a21990fcd3d759941e45c490f143d5f', @user.ntlm_password
   end

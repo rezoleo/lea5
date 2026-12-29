@@ -5,7 +5,7 @@ class ApiKey < ApplicationRecord
 
   SCOPES = ['machines:read', 'machines:create', 'users:read', 'users:read_secrets', 'api_keys:read'].freeze
 
-  validates :name, presence: true, allow_blank: false
+  validates :name, presence: true
   validate { errors.add(:scopes, :inclusion) unless (scopes - SCOPES).empty? }
 
   before_validation { self.scopes = scopes.compact_blank }

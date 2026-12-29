@@ -6,8 +6,7 @@ class SubscriptionOffer < ApplicationRecord
 
   monetize :price_cents, numericality: { greater_than: 0, less_than: (2**31) / 100 }
 
-  validates :duration, presence: true, allow_blank: false,
-                       numericality: { only_integer: true, greater_than: 0, less_than: 2**31 }
+  validates :duration, numericality: { only_integer: true, greater_than: 0, less_than: 2**31 }
 
   scope :sellable, -> { where(deleted_at: nil) }
 
