@@ -92,8 +92,8 @@ class Invoice < ApplicationRecord
     def sale_articles_to_h(sale)
       sale.articles_sales.map do |e|
         {
-          item_name: e.article.name,
-          price: e.article.price,
+          item_name: e.article&.name,
+          price: e.article&.price,
           quantity: e.quantity
         }
       end

@@ -65,4 +65,9 @@ class ArticleTest < ActiveSupport::TestCase
   test 'only available articles should be sellable' do
     assert_equal 2, Article.sellable.count
   end
+
+  test 'price should fit in the database' do
+    @article.price_cents = 2**31
+    assert_not_predicate @article, :valid?
+  end
 end

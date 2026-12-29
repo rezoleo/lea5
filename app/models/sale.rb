@@ -35,6 +35,10 @@ class Sale < ApplicationRecord
 
   before_validation :assign_amount
 
+  def duration
+    super || 0
+  end
+
   def verify
     self.verified_at = Time.zone.now if verified_at.nil?
   end

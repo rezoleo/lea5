@@ -4,7 +4,7 @@ class Subscription < ApplicationRecord
   belongs_to :sale
 
   validates :start_at, presence: true
-  validates :end_at, comparison: { greater_than: :start_at }
+  validates :end_at, comparison: { greater_than: :start_at, if: :start_at }
 
   def user
     sale.client

@@ -69,4 +69,31 @@ class SalesControllerTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_entity
     assert_template 'sales/new'
   end
+
+  test 'should not create sale if duration is blank' do
+    @sale_params[:duration] = ''
+    assert_no_difference 'Sale.count' do
+      post user_sales_path(@user, format: :html), params: { sale: @sale_params }
+    end
+    assert_response :unprocessable_entity
+    assert_template 'sales/new'
+  end
+
+  test 'should not create sale if an article is blank' do
+    @sale_params[:articles_sales_attributes][0][:article_id] = ''
+    assert_no_difference 'Sale.count' do
+      post user_sales_path(@user, format: :html), params: { sale: @sale_params }
+    end
+    assert_response :unprocessable_entity
+    assert_template 'sales/new'
+  end
+
+  test 'should not create sale if a quantity is too large' do
+    @sale_params[:articles_sales_attributes][0][:quantity] = 2**31
+    assert_no_difference 'Sale.count' do
+      post user_sales_path(@user, format: :html), params: { sale: @sale_params }
+    end
+    assert_response :unprocessable_entity
+    assert_template 'sales/new'
+  end
 end
