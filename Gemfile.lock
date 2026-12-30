@@ -146,7 +146,7 @@ GEM
     geom2d (0.4.1)
     globalid (1.4.0)
       activesupport (>= 6.1)
-    good_job (4.24.0)
+    good_job (4.24.3)
       activejob (>= 6.1.0)
       activerecord (>= 6.1.0)
       concurrent-ruby (>= 1.3.1)
@@ -494,7 +494,7 @@ DEPENDENCIES
   chartkick (~> 5.2)
   csv (~> 3.3)
   debug
-  good_job (~> 4.0)
+  good_job (~> 4.24)
   guard (~> 2.19)
   guard-minitest (~> 2.4)
   hexapdf (~> 1.4.0)
@@ -582,7 +582,7 @@ CHECKSUMS
   fugit (1.14.0) sha256=e311a9cc85a54bb67649df45060e721282a1e2c8ebad40e41874a3a7d576f37e
   geom2d (0.4.1) sha256=ea0998ea90c4f2752e24fe13d85a4f89bee689d151316140ebcc6369bf634ed9
   globalid (1.4.0) sha256=037f12fbf1d9d7a014d501c2d5c77356fd4ddd96d7a7991d6700bba96706f427
-  good_job (4.24.0) sha256=74094367c016f488554b0e850f96bdf639cd8bbb8be87c04dd28a0855d326dbd
+  good_job (4.24.3) sha256=8d3017a0a1135c930457bdbcf1ffbfba564bc83eba8ea4f8b727efbde2b40ccc
   guard (2.19.1) sha256=b8bc52694be3d8b26730280de7dcec7fe92ea1cff3414246fe96af3f23580f3d
   guard-compat (1.2.1) sha256=3ad21ab0070107f92edfd82610b5cdc2fb8e368851e72362ada9703443d646fe
   guard-minitest (2.4.6) sha256=d89e83d029447c13b191599085d24b6e2fe61e402d275e46491cd3e82f561572
