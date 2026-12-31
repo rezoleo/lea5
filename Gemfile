@@ -89,7 +89,7 @@ end
 group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   # Chrome 158 fix (https://github.com/teamcapybara/capybara/pull/2868), back to '~> 3.41' once released
-  gem 'capybara', github: 'teamcapybara/capybara', ref: '2171fc39b83c8711bd7d9db84785e729f4c5f466'
+  gem 'capybara', github: 'teamcapybara/capybara', ref: 'd9ae2d5b49aa0849205a86d2ac104cc4126e42c5'
   gem 'guard', '~> 2.19'
   gem 'guard-minitest', '~> 2.4'
   gem 'minitest', '~> 5.25'
